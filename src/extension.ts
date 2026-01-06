@@ -461,8 +461,10 @@ Write-Output "Switched"`;
 				
 				// 判断是否是英文字符（字母 a-z, A-Z）
 				const isEnglish = /[a-zA-Z]/.test(prevChar);
+				// 判断是否是数字
+				const isDigit = /[0-9]/.test(prevChar);
 				
-				return { char: prevChar, isChinese, isEnglish };
+				return { char: prevChar, isChinese, isEnglish, isDigit };
 			}
 		}
 		return null;
@@ -476,6 +478,9 @@ Write-Output "Switched"`;
 				vscode.window.setStatusBarMessage(`前一个字符是中文: "${result.char}" - 正在切换输入法为中文...`, 2000);
 				// 切换输入法为中文
 				switchToChineseInput();
+			} else if (result.isDigit) {
+				// 数字不切换输入法，保持当前
+				vscode.window.setStatusBarMessage(`前一个字符是数字: "${result.char}" - 保持当前输入法`, 1500);
 			} else {
 				// 只要不是中文，都切换为英文输入法（包括英文、数字、标点符号等）
 				vscode.window.setStatusBarMessage(`前一个字符不是中文: "${result.char}" - 正在切换输入法为英文...`, 2000);
